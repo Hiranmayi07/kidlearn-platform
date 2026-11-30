@@ -1,27 +1,28 @@
 apiVersion: apps/v1
 kind: Deployment
-
 metadata:
   name: kidlearn-backend
-
 spec:
   replicas: 2
-
   selector:
     matchLabels:
       app: kidlearn-backend
-
   template:
     metadata:
       labels:
         app: kidlearn-backend
-
     spec:
       containers:
-      - name: kidlearn-backend
-        image: kidlearn-backend:v1
-
-        imagePullPolicy: Never
-
-        ports:
-        - containerPort: 5000
+        - name: kidlearn-backend
+          image: kidlearn-backend:v1
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 5000
+          env:
+            - name: PORT
+              value: "5000"
+            - name: MONGO_URI
+              valueFrom:
+                secretKeyRef:
+                  name: kidlearn-secret
+                  key: MONGO_URI
